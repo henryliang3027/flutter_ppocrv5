@@ -124,7 +124,7 @@ static cv::Mat get_rotate_crop_image(const cv::Mat& rgb, const Object& object)
 
 PPOCRv5::PPOCRv5()
 {
-    target_size = 640;
+    target_size = 1280;
 }
 
 PPOCRv5::~PPOCRv5()
@@ -257,7 +257,7 @@ int PPOCRv5::detect(const cv::Mat& rgb, std::vector<Object>& objects)
 
     // threshold binary
     cv::Mat bitmap;
-    const float threshold = 0.3f;
+    const float threshold = 0.15f;
     cv::threshold(pred, bitmap, threshold * 255, 255, cv::THRESH_BINARY);
 
     // boxes from bitmap
@@ -267,7 +267,7 @@ int PPOCRv5::detect(const cv::Mat& rgb, std::vector<Object>& objects)
         // original implementation can be referenced
         // https://github.com/MhLiao/DB/blob/master/structure/representers/seg_detector_representer.py
 
-        const float box_thresh = 0.6f;
+        const float box_thresh = 0.3f;
         const float enlarge_ratio = 1.95f;
 
         const float min_size = 3 * scale;
